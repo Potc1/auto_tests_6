@@ -12,6 +12,7 @@ jobs:
           python-version: "3.12"
       - name: Install Google Chrome
         run: |
+          sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
           sudo apt-get update
           sudo apt-get install -y wget
           wget -q https://google.com
