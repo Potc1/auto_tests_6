@@ -10,7 +10,7 @@ options.add_argument("--disable-gpu")  # Отключение аппаратно
 
 @pytest.fixture(scope="function")
 def driver():
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome(options=options)
     driver.maximize_window()
     yield(driver)
 
