@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="37.998" timestamp="2026-12-16T15:55:54.272781+03:00" hostname="Potc"><testcase classname="tests.test_drag_drop" name="test_drag_and_drop" time="5.032" /><testcase classname="tests.test_frames" name="test_iframe" time="5.291" /><testcase classname="tests.test_locators" name="test_login_page_elements_css" time="4.318" /><testcase classname="tests.test_locators" name="test_ec_wait" time="9.782" /><testcase classname="tests.test_locators" name="test_implicit_wait" time="4.460"><failure message="AssertionError: assert '' == 'Hello World!'&#10;  &#10;  #x1B[0m#x1B[91m- Hello World!#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c4d99cfa8dc4610f3e904f474468bd89")&gt;
+
+    def test_implicit_wait(driver):
+        try:
+            driver.implicitly_wait(10)
+    
+            driver.get("https://the-internet.herokuapp.com/dynamic_loading/1")
+    
+            driver.find_element(By.CSS_SELECTOR, "#start button").click()
+            message = driver.find_element(By.CSS_SELECTOR, "#finish h4")
+    
+&gt;           assert message.text == "Hello World!"
+E           AssertionError: assert '' == 'Hello World!'
+E             
+E             #x1B[0m#x1B[91m- Hello World!#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+test_locators.py:49: AssertionError</failure></testcase><testcase classname="tests.test_popups" name="test_js_alerts" time="4.268" /><testcase classname="tests.test_popups" name="test_new_browser_window" time="4.613" /></testsuite></testsuites>

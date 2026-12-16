@@ -1,8 +1,8 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium import webdriver
 import time
+import allure
 
 def test_login_page_elements_css(driver):
     driver.get("https://the-internet.herokuapp.com/login")
@@ -36,12 +36,19 @@ def test_ec_wait(driver):
     )
     assert message.text == "Hello World!"
 
+
 def test_implicit_wait(driver):
-    driver.implicitly_wait(10)
+    try:
+        driver.implicitly_wait(10)
 
-    driver.get("https://the-internet.herokuapp.com/dynamic_loading/1")
+        driver.get("https://the-internet.herokuapp.com/dynamic_loading/1")
 
-    driver.find_element(By.CSS_SELECTOR, "#start button").click()
-    message = driver.find_element(By.CSS_SELECTOR, "#finish h4")
+        driver.find_element(By.CSS_SELECTOR, "#start button").click()
+        message = driver.find_element(By.CSS_SELECTOR, "#finish h4")
 
-    assert message.text == "Hello World!"
+        assert message.text == "Hello World!"
+    except Exception:
+        allure.attach(driver.get_screenshot_as_png(),
+                name="failure-screenshot",
+                attachment_type=allure.attachment_type.PNG)
+        raise

@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-def test_(driver):
+def test_js_alerts(driver):
     driver.get("https://the-internet.herokuapp.com/javascript_alerts")
     driver.find_element(By.XPATH, "//button[text()='Click for JS Alert']").click()
 
