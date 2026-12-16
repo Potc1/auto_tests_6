@@ -15,8 +15,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y wget
           wget -q https://google.com
-          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
-          rm google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y google-chrome-stable
       - run: pip install -r requirements.txt
       - run: pytest -v --junitxml=report.xml --alluredir=allure-results
       - name: Upload results
